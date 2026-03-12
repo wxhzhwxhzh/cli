@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLI Hub - 现代化常用命令库</title>
+    <!-- 外部资源 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- 本地资源 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 移动端侧边栏开关 -->
+        <button class="mobile-sidebar-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- 主题切换按钮 -->
+        <button class="theme-toggle">
+            <i class="fa-solid fa-sun light-icon"></i>
+            <i class="fa-solid fa-moon dark-icon"></i>
+        </button>
+
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">
+                    <span class="cli-badge">CLI</span>
+                    <span>Hub</span>
+                </h1>
+                <p class="sidebar-subtitle">现代化命令库 ✨</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button data-cat="all" class="sidebar-item active">
+                    <i class="fa-solid fa-border-all"></i> 全部命令
+                </button>
+
+                <div class="sidebar-divider">开发工具</div>
+                <button data-cat="git" class="sidebar-item">
+                    <i class="fa-brands fa-git-alt"></i> Git
+                </button>
+                <button data-cat="npm" class="sidebar-item">
+                    <i class="fa-brands fa-npm"></i> NPM / PNPM
+                </button>
+                <button data-cat="docker" class="sidebar-item">
+                    <i class="fa-brands fa-docker"></i> Docker
+                </button>
+                <button data-cat="uv" class="sidebar-item">
+                    <i class="fa-solid fa-bolt"></i> UV (Python)
+                </button>
+
+                <div class="sidebar-divider">服务器 &amp; 运维</div>
+                <button data-cat="linux" class="sidebar-item">
+                    <i class="fa-brands fa-linux"></i> Linux Utils
+                </button>
+                <button data-cat="ssh" class="sidebar-item">
+                    <i class="fa-solid fa-terminal"></i> SSH
+                </button>
+                <button data-cat="scp" class="sidebar-item">
+                    <i class="fa-solid fa-file-export"></i> SCP / rsync
+                </button>
+                <button data-cat="tmux" class="sidebar-item">
+                    <i class="fa-solid fa-table-cells"></i> tmux
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                点击命令即可自动复制<br>
+                <small>⭐ 点击星星收藏常用命令</small>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部搜索 -->
+            <header class="search-header">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput"
+                        placeholder="搜索命令或描述... (例如: commit, install, attach)" 
+                        class="search-input"
+                    >
+                </div>
+            </header>
+
+            <!-- 命令列表 -->
+            <div class="commands-wrapper">
+                <h2 id="categoryTitle" class="category-title">全部命令</h2>
+                
+                <div id="commandGrid" class="command-grid">
+                    <!-- 命令卡片由 JS 动态生成 -->
+                </div>
+
+                <!-- 无结果状态 -->
+                <div id="emptyState" class="empty-state">
+                    <i class="fa-solid fa-ghost"></i>
+                    <h3>未找到相关命令</h3>
+                    <p>换个关键词试试看？</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 复制提示 -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toastMsg">已复制到剪贴板</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
